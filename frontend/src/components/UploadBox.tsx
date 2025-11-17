@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { uploadImage } from "../api/imageApi";
-import { Upload, Image as ImageIcon, Loader2 } from "lucide-react";
+import { Upload, Image as ImageIcon, Loader2, X } from "lucide-react";
 
 interface Props {
   onUploadSuccess: () => void;
@@ -58,14 +58,14 @@ export default function UploadBox({ onUploadSuccess }: Props) {
         <div className="flex items-center justify-between px-3 py-2 bg-gray-50 border rounded-lg">
           <div className="flex items-center gap-2">
             <ImageIcon className="w-5 h-5 text-gray-600" />
-            <p className="text-gray-700 text-sm font-medium">{file.name}</p>
+            <p className="text-gray-700 text-[0.8rem] font-medium">{file.name}</p>
           </div>
 
           <button
             onClick={() => setFile(null)}
             className="text-xs text-red-500 hover:underline"
           >
-            Remove
+            <X />
           </button>
         </div>
       )}

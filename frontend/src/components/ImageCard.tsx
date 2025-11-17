@@ -25,11 +25,10 @@ export default function ImageCard({ image, onDelete }: Props) {
 
   return (
     <div className="relative group rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer">
-      {/* Image with smooth zoom on hover */}
       <img
         src={src}
         alt={image.filename}
-        className="w-full h-40 object-cover transform group-hover:scale-105 transition-transform duration-500"
+        className="w-full h-60 object-cover transform group-hover:scale-105 transition-transform duration-500"
       />
 
       {/* Delete button */}

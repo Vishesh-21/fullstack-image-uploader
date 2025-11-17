@@ -15,8 +15,11 @@ export default function Gallery() {
     load();
   }, []);
 
+
+  if(images.length === 0) return <div className="text-center font-bold text-black/20 text-[4rem] mt-14">No images found</div>;
+
   return (
-    <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[150px]">
+    <div className=" grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 auto-rows-[240px]">
       {images.map((img, index) => (
         <div key={img.id}>
           <ImageCard image={img} onDelete={load} />

@@ -3,12 +3,20 @@ import Gallery from "../components/Gallery";
 
 export default function Home() {
   return (
-    <div className="max-w-4xl mx-auto p-6">
-      <h1 className="text-3xl font-semibold mb-6">Mini Image Gallery</h1>
+    <div className="max-w-7xl mx-auto py-4 px-10">
+      <h1 className="text-2xl font-bold mb-4">Mini Image Gallery</h1>
 
-      <UploadBox onUploadSuccess={() => window.location.reload()} />
+      <div className="flex flex-col md:flex-row gap-6">
+        {/* Sidebar */}
+        <div className="md:w-[32%] flex-shrink-0">
+          <UploadBox onUploadSuccess={() => window.location.reload()} />
+        </div>
 
-      <Gallery />
+        {/* Right Content */}
+        <div className="flex-1">
+          <Gallery />
+        </div>
+      </div>
     </div>
   );
 }
