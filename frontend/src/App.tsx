@@ -1,7 +1,5 @@
-import React from "react";
+import Home from "./pages/Home";
 
-const App = () => {
-  return <div>hello world</div>;
-};
-
-export default App;
+export default function App() {
+  return <Home />;
+}
