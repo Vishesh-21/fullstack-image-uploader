@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { fetchImages } from "../api/imageApi";
 import ImageCard from "./ImageCard";
-import type{ ImageType } from "../types/Image";
+import type { ImageType } from "../types/Image";
 
 export default function Gallery() {
   const [images, setImages] = useState<ImageType[]>([]);
@@ -16,9 +16,11 @@ export default function Gallery() {
   }, []);
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-      {images.map((img) => (
-        <ImageCard key={img.id} image={img} onDelete={load} />
+    <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[150px]">
+      {images.map((img, index) => (
+        <div key={img.id}>
+          <ImageCard image={img} onDelete={load} />
+        </div>
       ))}
     </div>
   );
